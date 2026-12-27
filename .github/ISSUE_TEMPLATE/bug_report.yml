@@ -1,0 +1,41 @@
+name: Bug report
+description: Something crashes or does not work as documented.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Numerical solvers (numerical/)
+        - Metal simulations (simulation/)
+        - CPU reference (simulation/cpu_reference/)
+        - Figures
+        - Tests, CI or tooling
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Commands or simulation plan, as small as possible.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error output
+      render: text
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Commit SHA, OS, Python version and, for simulations, the GPU.

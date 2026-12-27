@@ -1,0 +1,18 @@
+name: Feature or extension
+description: Propose another potential, dimension, parameter range, solver or tool.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or question
+      description: What is missing, or which question it answers.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What you would change, how it can be validated, and the computing time if you know it.
+    validations:
+      required: true

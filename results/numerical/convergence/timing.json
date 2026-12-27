@@ -1,0 +1,10 @@
+{
+ "note": "seconds per point, single process, Apple M2 (min over repeats), F=1",
+ "seconds": {
+  "1d_s1_quadrature": 0.03210115432739258,
+  "1d_s2_K32_N30": 0.5284440517425537,
+  "2d_s1_n25": 0.009231090545654297,
+  "2d_s3_n25_nodes12": 0.7970807552337646,
+  "2d_s2_n17_N8_incl_setup": 6.3003740310668945
+ }
+}

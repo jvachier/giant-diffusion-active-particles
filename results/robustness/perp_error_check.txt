@@ -1,0 +1,19 @@
+D_perp points (Figs. 4, D=0.1): 152
+error-bar ratio old/correct: median 1.79 max 134.8
+within 3 SE: old 0.993 corrected 0.967
+within 2 SE: old 0.974 corrected 0.914
+ 111 s3 F=0.25  sim=0.9266 th=1.019 err old 0.018 new 0.013 z old -5.2 new -7.3
+ 100 s2 F=0     sim=0.00158 th=0.00131 err old 9.4e-05 new 6.2e-05 z old +2.9 new +4.4
+  10 s3 F=2     sim=2.569 th=2.652 err old 0.2 new 0.02 z old -0.4 new -4.2
+ 111 s2 F=0     sim=0.001562 th=0.00131 err old 8.7e-05 new 6.3e-05 z old +2.9 new +4.0
+ 100 s1 F=2     sim=0.001311 th=0.001555 err old 0.0021 new 7.3e-05 z old -0.1 new -3.4
+ 111 s2 F=3     sim=0.1447 th=0.1492 err old 0.0019 new 0.0017 z old -2.3 new -2.6
+ 100 s3 F=0.5   sim=1.665 th=1.72 err old 0.072 new 0.021 z old -0.8 new -2.6
+  10 s3 F=1     sim=2.002 th=2.076 err old 0.35 new 0.029 z old -0.2 new -2.6
+ 111 s3 F=0.5   sim=1.886 th=1.988 err old 0.053 new 0.041 z old -1.9 new -2.5
+ 111 s3 F=2.25  sim=8.809 th=8.547 err old 0.13 new 0.11 z old +1.9 new +2.4
+ 100 s3 F=2.25  sim=4.701 th=4.598 err old 0.12 new 0.046 z old +0.8 new +2.2
+  10 s2 F=2     sim=0.02086 th=0.02187 err old 0.0065 new 0.00046 z old -0.2 new -2.2
+  10 s3 F=0     sim=0.1984 th=0.2058 err old 0.0079 new 0.0035 z old -0.9 new -2.1
+ 111 s3 F=2.5   sim=8.268 th=8.471 err old 0.15 new 0.11 z old -1.4 new -1.9
+  10 s1 F=0     sim=-3.719e-05 th=2.97e-07 err old 3.6e-05 new 2e-05 z old -1.0 new -1.9

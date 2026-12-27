@@ -1,0 +1,40 @@
+# Python, formatting of all code, and the CPU reference. The Metal programs need an Apple GPU: check them locally with
+# `make check`. The data is not in git, so the tests that need it are skipped here.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Lint and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run pre-commit run --all-files --show-diff-on-failure
+      - run: uv run pytest -q -rs
+
+  cpu-reference:
+    name: C++ CPU reference
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y clang libomp-dev
+      - run: make -C simulation cpu OMP_CXX="clang++ -Werror"
+      - run: simulation/build/aoup_nd --d 2 --pot gauss --F 1 --va 0.45 --T 20 --ntraj 200

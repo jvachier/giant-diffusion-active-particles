@@ -1,0 +1,25 @@
+name: Question about a result
+description: A number, curve or figure that you cannot reproduce or that looks wrong.
+labels: ["results"]
+body:
+  - type: input
+    id: which
+    attributes:
+      label: Result
+      description: Figure or section of the paper, or file in results/.
+    validations:
+      required: true
+  - type: textarea
+    id: parameters
+    attributes:
+      label: Parameters
+      description: Dimension and direction, scenario or tau_a, D, v_a, F; for simulations also dt, T, ntraj and seed.
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Expected and obtained values
+      description: With error bars or grid resolution, and how the values were obtained.
+    validations:
+      required: true

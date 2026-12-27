@@ -1,0 +1,45 @@
+# Install once with: uv run pre-commit install
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^results/
+      - id: end-of-file-fixer
+        exclude: ^results/
+      - id: check-yaml
+        args: [--allow-multiple-documents]  # .clang-format
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+
+  # Local hooks run the tool versions pinned in uv.lock, so pre-commit and CI never drift.
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --fix
+        language: system
+        types_or: [python, pyi]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types_or: [python, pyi]
+      - id: mypy
+        name: mypy
+        entry: uv run mypy
+        language: system
+        types_or: [python, pyi]
+        pass_filenames: false
+      - id: clang-format
+        name: clang-format
+        entry: uv run clang-format -i
+        language: system
+        files: ^simulation/.*\.(cpp|h|mm|metal)$
+      - id: cpplint
+        name: cpplint (Google style)
+        entry: uv run cpplint --quiet
+        language: system
+        files: ^simulation/.*\.(cpp|h|mm)$

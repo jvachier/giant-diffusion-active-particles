@@ -1,0 +1,17 @@
+# Parameters of quantities computed in figure scripts. The style (colours, sizes) is in figures/common/style.py.
+
+[regimes]                   # Fig. 2: one trajectory per scenario; D, v_a, tau_a from model.toml, dt from simulation.toml
+F = 0.75
+T = 400.0
+seed = 7
+stride = 20                 # time steps between plotted points
+eta0_s3 = 0.45              # start of scenario 3 with a moderate active tilt, so that the run shows a switch
+
+[peak_fit]                  # Fig. 6: parabola through the highest simulated points
+points = 5
+resamplings = 400
+seed = 1
+
+[tau_scan]                  # Fig. 6: range of the scenario formulas (within 5% of the general expression)
+s1_tau_max = 1.41
+s3_tau_min = 3.0

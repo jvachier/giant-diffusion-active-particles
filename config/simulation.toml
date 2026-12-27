@@ -1,0 +1,48 @@
+# Langevin simulations. The native programs read this file and model.toml when they start (no rebuild needed).
+# Both files keep each value on one line. A plan states its own dt, T, ntraj and seed; [run] gives the defaults.
+
+[run]
+dt = 0.005
+T = 1000.0
+discard_fraction = 0.5      # first part of each run, dropped as transient
+ntraj = 20000               # trajectories per tilt
+seed = 2026
+
+[launch]                    # defaults of aoup_metal and aoup_nd; a plan states its own values
+d = 2
+pot = "auto"                # sep, tri, fcc in d = 1, 2, 3; the paper uses gauss, as every plan does
+F = 0.0
+th = 1.5707963267948966     # tilt in the x-y plane
+ph = 0.0                    # along x
+Da = 0.0                    # passive unless --Da or --va is given
+tau = 1.0
+
+[engine]
+blocks = 10                 # blocks of trajectories for the standard errors
+steps_per_dispatch = 2000   # short GPU dispatches: the watchdog stops long ones
+steps_per_second_2d = 2.6e9 # trajectory-steps per second in 2D on an M2, for time estimates
+
+[rerun]                     # run_sims --rerr
+max_reruns = 2              # each one doubles T
+T_max = 20000.0
+
+[plan_curves]               # numerical/plan_sims.py curves
+D_min = 1e-3                # skip tilts with a smaller D_par: the particle stays in its well
+F_min = 0.05
+F_max = 3.0
+F_extra = [2.5, 0.5]        # besides the peak and its flanks
+min_half_width = 0.1        # of the peak, for the choice of the flanks
+min_spacing = 0.04          # between tilts
+T_min = 200.0               # T = max(T_min, T_over_tau tau_a, T_over_tc t_c), rounded up to T_min 2^k
+T_over_tau = 200.0
+T_over_tc = 300.0
+
+[plan_tau_scan]             # numerical/plan_sims.py tau-scan (Fig. 6)
+tau = [0.01, 0.03, 0.1, 0.3, 1.0, 2.0, 3.0, 10.0, 30.0, 100.0]
+tilts = 9
+half_width = [[0.3, 0.15], [3.0, 0.25], [inf, 0.4]]   # [up to this tau_a, half width of the tilt range]
+T_min = 400.0
+T_over_tau = 400.0
+T_fractions = [0.25, 0.5, 1.0]
+tau_over_dt = 20.0          # dt = min(run.dt, tau_a / 20)
+seed = 1000                 # plus 10 (index of tau_a) + (index of T)

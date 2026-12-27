@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+*.DS_Store
+paper/
+
+# This project
+results/numerical/cache/
+*.bak
+*.tmp
+.claude/settings.local.json
+REPO_FILES.md
+*.npz
+*.csv

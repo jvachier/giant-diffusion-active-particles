@@ -1,0 +1,9 @@
+# Google style for C++, Objective-C++ and Metal; 80 columns in all of them.
+# The version of clang-format is pinned in uv.lock; apply it with make format.
+---
+Language: Cpp
+BasedOnStyle: Google
+---
+Language: ObjC
+BasedOnStyle: Google
+ColumnLimit: 80

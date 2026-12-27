@@ -1,0 +1,21 @@
+# A simulation described by a file instead of a long command line:
+#
+#   simulation/build/aoup_metal --config config/launch_example.toml
+#   simulation/build/aoup_metal --config config/launch_example.toml --seed 7 --out x.csv
+#
+# Copy this file for your own runs. Every option of "aoup_metal --help" is a possible key; missing keys take the values of
+# model.toml and simulation.toml, and options on the command line take precedence over this file. Lists of values are
+# arrays or "start:stop:count"; every combination of the lists is simulated in one launch.
+
+[launch]
+d = 2                       # dimension
+pot = "gauss"               # Gaussian wells
+F = "0.5:1.5:5"             # tilts
+ph = 0.0                    # tilt along [10]; 0.7853981633974483 for [11]
+D = 0.1                     # thermal diffusion coefficient
+va = 0.45                   # active speed
+tau = [0.05, 1.0]           # persistence times
+dt = 0.005
+T = 200.0
+ntraj = 2000
+seed = 2026
