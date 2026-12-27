@@ -1,0 +1,15 @@
+# The physical model, shared by the numerical solvers, the simulations and the figures.
+# Units: lattice period L = 2 pi, mobility 1.
+
+[potential]                 # Gaussian wells on the lattice 2 pi Z^d
+critical_tilt = 1.0         # F_c in 1D; sets the depth of the wells
+period_over_sigma = 5.0     # width of the wells: sigma = L / 5
+
+[particle]
+D = 0.1                     # thermal diffusion coefficient
+v_a = 0.45                  # active speed; D_a = v_a^2 tau_a / 2
+
+[scenarios]                 # persistence time tau_a
+s1 = 0.05
+s2 = 1.0
+s3 = 100.0

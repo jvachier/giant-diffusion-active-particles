@@ -1,0 +1,8 @@
+B1_1d_tau0.5_D0.2 | v: pred 0.281 sim 0.2811±9.3e-05 z +0.5 | D_par: pred 0.5006 sim 0.5078±0.0082 z +0.9
+B2_1d_va0.3_tau2 | v: pred 0.5798 sim 0.5797±0.00011 z -0.3 | D_par: pred 0.5378 sim 0.5255±0.012 z -1.0
+B3_2d_11_s2_F1.2 | v: pred 0.8632 sim 0.8641±0.00033 z +2.8 | D_par: pred 0.4775 sim 0.4757±0.0052 z -0.3 | D_perp: pred 0.1708 sim 0.1726±0.0089 z +0.2
+B4_3d_100_s3_F0.75 | v: pred 0.3987 sim 0.3965±0.00048 z -4.4 | D_par: pred 11.53 sim 11.32±0.19 z -1.1 | D_perp: pred 2.771 sim 2.803±0.14 z +0.2
+sim_111_s2_F1.75_dt005_seed7.csv [(np.float64(1.5), np.float64(0.3195), np.float64(0.0028), np.float64(1.3366)), (np.float64(1.75), np.float64(0.2658), np.float64(0.0026), np.float64(1.6154))] perp [0.1688 0.1594]
+sim_111_s2_F1.75_dt0025.csv [(np.float64(1.5), np.float64(0.3072), np.float64(0.0031), np.float64(1.3354)), (np.float64(1.75), np.float64(0.2641), np.float64(0.0026), np.float64(1.6148))] perp [0.1724 0.1626]
+sim_111_s2_F1.75_T2400.csv [(np.float64(1.5), np.float64(0.3105), np.float64(0.003), np.float64(1.3358)), (np.float64(1.75), np.float64(0.2634), np.float64(0.0026), np.float64(1.615))] perp [0.17   0.1634]
+sim_free_s2_2d.csv [(np.float64(0.0), np.float64(0.2007), np.float64(0.0032), np.float64(0.0007)), (np.float64(1.0), np.float64(0.199), np.float64(0.0017), np.float64(0.9997))] perp [0.1937 0.2004]

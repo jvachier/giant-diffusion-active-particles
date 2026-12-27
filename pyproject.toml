@@ -1,0 +1,72 @@
+[project]
+name = "giant-diffusion-active-particles"
+version = "0.1.0"
+description = "Persistence-controlled giant diffusion of active particles: numerical solutions, Metal simulations and figures."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+    "scipy>=1.14",
+]
+
+[dependency-groups]
+dev = [
+    "clang-format>=23.1.8",
+    "clang-tidy>=23.1.8",
+    "cpplint>=2.0.2",
+    "mypy>=2.5.0",
+    "pre-commit>=4.0",
+    "pytest>=8.2",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Installed in editable mode by `uv sync`, so that every script can import numerical, figures and respath.
+[tool.hatch.build]
+dev-mode-dirs = ["."]
+
+[tool.hatch.build.targets.wheel]
+only-include = ["numerical", "figures", "respath.py", "settings.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+files = ["numerical", "figures", "tests", "settings.py", "respath.py"]
+warn_return_any = false  # scipy has no types: its results are Any
+warn_unreachable = true
+implicit_reexport = true  # the figures import plt from figures.common.style, which sets the style
+
+[[tool.mypy.overrides]]
+module = ["scipy.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "D", "NPY"]
+ignore = [
+    "E402",  # scripts set thread limits before their imports
+    "E731",  # short lambdas for formulas
+    "E741",  # I, l as in the equations
+    "B023",  # closures over loop variables, evaluated in the same iteration
+    "B905",  # zip without strict
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["D103"]  # the name of a test says what it checks
+"results/**/*.py" = ["D"]   # records of past checks, kept as they were run
+"{figures,numerical,results}/**/*.py" = ["E501", "B007"]  # long formulas and docstrings
+"paper/**/*.py" = ["D", "E501", "F821", "I001"]

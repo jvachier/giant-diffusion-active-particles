@@ -1,0 +1,7 @@
+# Default owner for everything in the repository.
+* @jvachier
+
+# Parameters of the paper, description of its data and of the simulations behind it: every change needs the owner's review.
+/config/           @jvachier
+/results/          @jvachier
+/simulation/plans/ @jvachier
