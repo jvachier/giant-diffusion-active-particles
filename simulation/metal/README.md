@@ -35,7 +35,7 @@ A 52-point 2D scan or a 33-point 3D scan with 20k trajectories each takes 47 s. 
 
 ## Potentials (`--pot`)
 
-- `cos` / `sep`: V = V0 Σ cos x_i (1D: the cosine potential of the 2021 paper, F_c = V0).
+- `cos` / `sep`: V = V0 Σ cos x_i (cosine potential, F_c = V0 in 1D).
 - `tri` (2D), `fcc` (3D): as in aoup_nd.cpp. Note that the fcc potential cos x cos y + … has exactly flat channels
   along the axes (for example V = −1 on the line y = π, z = 0), so a tilt along [100] locks particles into them.
 - `gauss` (any d): Gaussian wells on the lattice 2πZ^d, V = −A Π_i g(x_i), g(x) = Σ_n exp(−(x−2πn)²/(2σ²)),
@@ -63,9 +63,3 @@ Metal, 20,000 trajectories, F = 0…1.4, T = 2000 (D = 0.1) or 4000 (D = 0.01), 
 
 Passive runs agree within statistics. In the active runs the drift is measured to about 0.05%, so the real
 finite-τ correction to the white-noise limit shows up: the simulated drift is 0.3–3% below the D+Da formula.
-The 2021 analytic D_eff files (not in this repository) agree with analytic_1d.py to all printed digits. The 2021 passive
-simulations agree within about 2% for F ≥ 0.8; for F ≤ 0.6 they come out too large (start at x = 0, short runs).
-The 2021 active analytic *drift* files (driftana_*_scenario1.dat) contain v/(D+Da), not v.
-
-The 2021 simulation code (l0 = 0.7, L = 2π, step x += dt (l0/L) sin(x l0/L) + F dt + …) maps onto V = cos y by
-y = x l0/L, s = t (l0/L)², with tilt F L/l0 and the same D.

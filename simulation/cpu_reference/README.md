@@ -1,6 +1,6 @@
 # AOUP in a tilted periodic potential, d = 1, 2, 3
 
-`aoup_nd.cpp` generalises Jeremy's 1D code (`sim_AOUP_1D_10_05_2021/Active_Case/AOUP_1D_active_long.cpp`).
+`aoup_nd.cpp` is an independent check of the Metal simulations: double precision, on the CPU.
 
 ## Model (dimensionless: period 2π, mobility 1, V0 = 1)
 
@@ -17,8 +17,7 @@ separable in rotated axes, so it is not used.
 ## Numerics
 
 - Euler–Maruyama for position, exact OU update for η, uniform start in the cell, stationary η start.
-- One RNG stream per trajectory (thread-safe OpenMP). The old `AOUP_1D_active_parallel.cpp` shared one
-  generator and one noise variable between threads and should not be reused.
+- One RNG stream per trajectory (thread-safe OpenMP).
 - Drift and the D_eff tensor come from the slope of mean and covariance of the displacement between
   t1 = frac·T and T, which removes the initial transient. Error bars come from 10 independent blocks.
 
