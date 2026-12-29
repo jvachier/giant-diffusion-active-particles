@@ -53,6 +53,22 @@ Python never starts a simulation: the plan file is the only link between the two
 - Simulations: one Metal kernel, one GPU thread per trajectory (float32 positions with integer cell counts, Philox
   RNG); 2.6e9 trajectory-steps per second in 2D on an M2.
 
+## Citation
+
+If you use this code or data, please cite [arXiv:2612.45157](https://arxiv.org/abs/2612.45157):
+
+```bibtex
+@misc{vachier2026persistence,
+  title         = {Persistence-controlled giant diffusion of active particles},
+  author        = {Vachier, Jeremy},
+  year          = {2026},
+  eprint        = {2612.45157},
+  archivePrefix = {arXiv},
+  primaryClass  = {cond-mat.soft},
+  url           = {https://arxiv.org/abs/2612.45157}
+}
+```
+
 ## Licence
 
 The code is released under the MIT licence, see [LICENSE](LICENSE).
