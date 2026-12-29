@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "Giant diffusion of active particles: code and data"
+type: software
+authors:
+  - family-names: Vachier
+    given-names: Jeremy
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/jvachier/giant-diffusion-active-particles"
+preferred-citation:
+  type: generic
+  title: "Persistence-controlled giant diffusion of active particles"
+  authors:
+    - family-names: Vachier
+      given-names: Jeremy
+  year: 2026
+  url: "https://arxiv.org/abs/2612.45157"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.45157"
+      description: "arXiv preprint, cond-mat.soft"
